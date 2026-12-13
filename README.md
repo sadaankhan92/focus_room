@@ -1,3 +1,5 @@
+![Focus Room](/focus_room.jpeg)
+
 # Focus Room
 
 A calm, distraction-free space for deep work. Focus Room pairs a fully customizable Pomodoro timer with immersive room scenes, live ambient soundscapes, a daily task list, session history, and a productivity heatmap — all in a single page, with every bit of data stored locally in your browser.
