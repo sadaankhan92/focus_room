@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#17100e" id="metaTheme" />
+  <meta name="description" content="Focus Room — a premium, distraction-free Pomodoro timer with immersive rooms, ambient soundscapes, daily intentions, session history, and a focus heatmap. All data stays in your browser." />
+  <title>Focus Room — a quiet place to do deep work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ffb278' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffb278'/%3E%3C/svg%3E" />
+</head>
+<body data-theme="cozy">
+
+  <!-- ═══ Icons ═══ -->
+  <svg hidden aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" fill="currentColor"/><path d="M16 3.5v4M28.5 16h-4M16 28.5v-4M3.5 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v6h6"/><path d="M3.5 13a8.5 8.5 0 1 0 2.2-7.1L3 9"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l9 7-9 7z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M16 21v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 15a4.5 4.5 0 0 0-.6-9 6 6 0 0 0-11.6 1.6A3.7 3.7 0 0 0 6 15"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 5h-4v3h-4v-3H6l4-5H7z"/><path d="M12 18v3"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 21c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9h1a3.5 3.5 0 0 1 0 7h-1"/><path d="M3 9h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M7 2.5v2M11 2.5v2M15 2.5v2"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  </svg>
+
+  <!-- ═══ Immersive world ═══ -->
+  <div class="world" aria-hidden="true">
+    <div class="world-layer" data-world="cozy">
+      <div class="world-glow glow-lamp"></div>
+      <div class="world-glow glow-hearth"></div>
+      <div class="world-glow glow-cool"></div>
+      <div class="particles" data-particles="embers"></div>
+      <div class="cozy-beam"></div>
+    </div>
+    <div class="world-layer" data-world="rainy">
+      <div class="world-glow rain-glow"></div>
+      <div class="world-glow rain-glow-2"></div>
+      <div class="rain-window"><span class="rain-mullion"></span></div>
+      <div class="particles" data-particles="rain"></div>
+      <div class="mist"></div>
+      <div class="lightning"></div>
+    </div>
+    <div class="world-layer" data-world="forest">
+      <div class="world-glow forest-sun"></div>
+      <div class="sun-rays"></div>
+      <div class="foliage foliage-left"></div>
+      <div class="foliage foliage-right"></div>
+      <div class="particles" data-particles="fireflies"></div>
+      <div class="particles" data-particles="leaves"></div>
+    </div>
+    <div class="world-layer" data-world="minimal">
+      <div class="world-glow minimal-orb-1"></div>
+      <div class="world-glow minimal-orb-2"></div>
+      <div class="minimal-ring"></div>
+      <div class="minimal-line"></div>
+      <div class="particles" data-particles="dust"></div>
+    </div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ═══ Site ═══ -->
+  <div class="app">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Focus Room home">
+        <span class="brand-mark"><svg><use href="#i-mark"></use></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">Focus Room</span>
+          <span class="brand-tag">a quiet place to do deep work</span>
+        </span>
+      </a>
+
+      <nav class="theme-switcher" aria-label="Room theme">
+        <button class="theme-btn is-active" data-theme-choice="cozy" aria-pressed="true" title="Cozy room">
+          <span class="theme-dot" data-dot="cozy"></span><span class="theme-label">Cozy</span>
+        </button>
+        <button class="theme-btn" data-theme-choice="rainy" aria-pressed="false" title="Rainy window">
+          <span class="theme-dot" data-dot="rainy"></span><span class="theme-label">Rainy</span>
+        </button>
+        <button class="theme-btn" data-theme-choice="forest" aria-pressed="false" title="Forest morning">
+          <span class="theme-dot" data-dot="forest"></span><span class="theme-label">Forest</span>
+        </button>
+        <button class="theme-btn" data-theme-choice="minimal" aria-pressed="false" title="Minimal studio">
+          <span class="theme-dot" data-dot="minimal"></span><span class="theme-label">Minimal</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-stats">
+          <span class="stat-pill"><svg class="flame-ico"><use href="#i-flame"></use></svg><span id="headerStreak">0 day streak</span></span>
+          <span class="stat-pill"><span class="stat-dot"></span><span id="headerToday">0m today</span></span>
+        </div>
+        <button class="icon-btn" id="soundBtn" aria-label="Open soundscape" title="Soundscape">
+          <svg><use href="#i-volume"></use></svg>
+          <span class="sound-pip" id="soundPip"></span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Open settings" title="Settings">
+          <svg><use href="#i-sliders"></use></svg>
+        </button>
+        <button class="icon-btn" id="immersiveBtn" aria-label="Enter focus view" title="Focus view (F)">
+          <svg id="immersiveIcon"><use href="#i-expand"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="hero-grid">
+        <section class="panel timer-panel" id="timerPanel" aria-label="Pomodoro timer">
+          <div class="timer-top">
+            <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+              <button class="mode-tab is-active" data-mode="focus" role="tab" aria-selected="true">Focus</button>
+              <button class="mode-tab" data-mode="short" role="tab" aria-selected="false">Short break</button>
+              <button class="mode-tab" data-mode="long" role="tab" aria-selected="false">Long break</button>
+            </div>
+            <div class="timer-tag" id="timerTag"><span class="tag-dot"></span><span id="timerTagText">Ready</span></div>
+          </div>
+
+          <div class="timer-stage">
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 340 340" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--accent)" />
+                    <stop offset="100%" stop-color="var(--accent-strong)" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="170" cy="170" r="156" />
+                <circle class="ring-progress" id="ringProgress" cx="170" cy="170" r="156" />
+              </svg>
+              <div class="timer-face">
+                <p class="timer-kicker" id="timerKicker">Deep work</p>
+                <div class="timer-time" id="timerDisplay" role="timer" aria-live="off">25:00</div>
+                <p class="timer-sub" id="timerSub">Round 1 of 4 · 25 minutes</p>
+                <div class="cycle-dots" id="cycleDots" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="round-btn" id="resetBtn" aria-label="Reset timer" title="Reset (R)">
+              <svg><use href="#i-reset"></use></svg>
+            </button>
+            <button class="primary-btn" id="startBtn">
+              <span class="primary-icon"><svg id="startIcon"><use href="#i-play"></use></svg></span>
+              <span id="startLabel">Start focus</span>
+            </button>
+            <button class="round-btn" id="skipBtn" aria-label="Skip session" title="Skip (S)">
+              <svg><use href="#i-skip"></use></svg>
+            </button>
+          </div>
+
+          <div class="timer-foot">
+            <button class="task-chip" id="taskChip" title="Choose a task to focus on">
+              <span class="task-chip-dot"></span>
+              <span id="taskChipLabel">Choose a task</span>
+            </button>
+            <span class="timer-meta" id="timerMeta">No sessions today</span>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel tasks-panel" aria-labelledby="tasksTitle">
+            <header class="panel-head">
+              <div>
+                <p class="eyebrow" id="todayLabel">Today</p>
+                <h2 id="tasksTitle">Today's intentions</h2>
+              </div>
+              <span class="count-badge" id="taskCount" title="Open tasks">0</span>
+            </header>
+
+            <div class="task-progress">
+              <div class="progress-track"><div class="progress-fill" id="taskProgress"></div></div>
+              <p id="taskSummary">Nothing planned yet. Add one small thing.</p>
+            </div>
+
+            <form class="task-form" id="taskForm">
+              <input id="taskInput" type="text" maxlength="120" placeholder="What deserves your attention?" autocomplete="off" aria-label="New task" />
+              <div class="task-form-side">
+                <label class="estimate-control" title="Estimated focus rounds">
+                  <span class="estimate-label">rounds</span>
+                  <select id="taskEstimate" aria-label="Estimated focus rounds">
+                    <option>1</option><option>2</option><option selected>3</option><option>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                  </select>
+                </label>
+                <button type="submit" class="add-btn" aria-label="Add task" title="Add task (Enter)">
+                  <svg><use href="#i-plus"></use></svg>
+                </button>
+              </div>
+            </form>
+
+            <ul class="task-list" id="taskList"></ul>
+
+            <div class="task-panel-foot">
+              <button class="text-btn" id="clearDoneBtn">Clear completed</button>
+              <span class="foot-note" id="taskFootNote"></span>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="insights-grid">
+        <section class="panel heatmap-panel" aria-labelledby="heatmapTitle">
+          <header class="panel-head heatmap-head">
+            <div>
+              <p class="eyebrow">The long view</p>
+              <h2 id="heatmapTitle">Focus map</h2>
+              <p class="panel-desc">Every square is a day you showed up.</p>
+            </div>
+            <div class="heatmap-legend" aria-hidden="true">
+              <span>Less</span><i class="hm-less"></i><i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i><i class="hm-4"></i><span>More</span>
+            </div>
+          </header>
+
+          <div class="stat-row">
+            <div class="mini-stat"><span class="mini-value" id="statTotal">0m</span><span class="mini-label">deep work</span></div>
+            <div class="mini-stat"><span class="mini-value" id="statSessions">0</span><span class="mini-label">sessions</span></div>
+            <div class="mini-stat"><span class="mini-value" id="statStreak">0</span><span class="mini-label">day streak</span></div>
+            <div class="mini-stat"><span class="mini-value" id="statBest">0m</span><span class="mini-label">best day</span></div>
+          </div>
+
+          <div class="heatmap-chart">
+            <div class="heatmap-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+            <div class="heatmap-scroll" id="heatmapScroll">
+              <div class="heatmap-inner">
+                <div class="heatmap-months" id="heatmapMonths"></div>
+                <div class="heatmap-grid" id="heatmapGrid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="historyTitle">
+          <header class="panel-head">
+            <div>
+              <p class="eyebrow">Compounding</p>
+              <h2 id="historyTitle">Session log</h2>
+              <p class="panel-desc">Small blocks, stacked into something big.</p>
+            </div>
+          </header>
+          <ul class="session-list" id="sessionList"></ul>
+          <div class="history-foot">
+            <span id="historyFoot">No sessions yet</span>
+            <button class="text-btn" id="exportQuickBtn">Export data</button>
+          </div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <p>Everything stays in this browser. No accounts, no clouds.</p>
+        <div class="shortcut-hints">
+          <span><kbd>Space</kbd> start / pause</span>
+          <span><kbd>R</kbd> reset</span>
+          <span><kbd>F</kbd> focus view</span>
+          <span><kbd>1–3</kbd> modes</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ═══ Drawer ═══ -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow">Control room</p>
+        <h2 id="drawerTitle">Fine-tune your focus</h2>
+      </div>
+      <button class="icon-btn" id="drawerClose" aria-label="Close settings">
+        <svg><use href="#i-x"></use></svg>
+      </button>
+    </header>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Settings sections">
+      <button class="drawer-tab is-active" data-drawer-tab="timer" role="tab" aria-selected="true">Timer</button>
+      <button class="drawer-tab" data-drawer-tab="sound" role="tab" aria-selected="false">Sound</button>
+      <button class="drawer-tab" data-drawer-tab="data" role="tab" aria-selected="false">Data</button>
+    </div>
+
+    <div class="drawer-body">
+      <section class="drawer-panel is-active" data-drawer-panel="timer">
+        <div class="setting-group">
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setFocus">Focus length</label><p>The size of your deep-work block.</p></div>
+            <div class="num-field"><input id="setFocus" type="number" min="1" max="120" step="1" inputmode="numeric" /><span>min</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setShort">Short break</label><p>Step away, stretch, breathe.</p></div>
+            <div class="num-field"><input id="setShort" type="number" min="1" max="30" step="1" inputmode="numeric" /><span>min</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setLong">Long break</label><p>The reward after a full set.</p></div>
+            <div class="num-field"><input id="setLong" type="number" min="5" max="60" step="1" inputmode="numeric" /><span>min</span></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setLongEvery">Long break every</label><p>Focus rounds before a long rest.</p></div>
+            <div class="num-field"><input id="setLongEvery" type="number" min="2" max="8" step="1" inputmode="numeric" /><span>rounds</span></div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setAutoBreak">Auto-start breaks</label><p>Slide into rest without lifting a finger.</p></div>
+            <label class="switch"><input type="checkbox" id="setAutoBreak" /><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setAutoFocus">Auto-start focus</label><p>Begin the next round when rest ends.</p></div>
+            <label class="switch"><input type="checkbox" id="setAutoFocus" /><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setChime">Session chime</label><p>A soft bell when time is up.</p></div>
+            <label class="switch"><input type="checkbox" id="setChime" /><span></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><label for="setMotion">Reduce motion</label><p>Calmer transitions and still scenery.</p></div>
+            <label class="switch"><input type="checkbox" id="setMotion" /><span></span></label>
+          </div>
+        </div>
+
+        <div class="quick-presets">
+          <p class="setting-caption">Quick rhythms</p>
+          <div class="preset-chips">
+            <button data-preset="classic">Classic · 25 / 5</button>
+            <button data-preset="deep">Deep · 50 / 10</button>
+            <button data-preset="sprint">Sprint · 15 / 3</button>
+          </div>
+        </div>
+
+        <div class="shortcuts">
+          <p class="setting-caption">Keyboard</p>
+          <ul>
+            <li><span><kbd>Space</kbd> start / pause</span><span><kbd>R</kbd> reset</span></li>
+            <li><span><kbd>S</kbd> skip</span><span><kbd>M</kbd> mute</span></li>
+            <li><span><kbd>F</kbd> focus view</span><span><kbd>1–3</kbd> modes</span></li>
+            <li><span><kbd>T</kbd> cycle rooms</span><span><kbd>Esc</kbd> close</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="drawer-panel" data-drawer-panel="sound">
+        <div class="drawer-section-head">
+          <div>
+            <h3>Soundscape</h3>
+            <p>Sculpt the air around you. Every sound is generated live in your browser — no files, no streaming.</p>
+          </div>
+          <button class="icon-btn" id="masterMuteBtn" aria-label="Mute all sounds" title="Mute all">
+            <svg id="masterMuteIcon"><use href="#i-volume"></use></svg>
+          </button>
+        </div>
+
+        <div class="master-row">
+          <span>Master</span>
+          <input id="masterVolume" class="range" type="range" min="0" max="100" value="65" aria-label="Master volume" />
+          <span class="range-val" id="masterVal">65%</span>
+        </div>
+
+        <div class="sound-presets">
+          <button data-sound-preset="rainy">Rainy window</button>
+          <button data-sound-preset="cabin">Cabin fire</button>
+          <button data-sound-preset="forest">Forest morning</button>
+          <button data-sound-preset="silence">Silence</button>
+        </div>
+
+        <div class="mixer" id="mixer"></div>
+        <p class="micro">Audio begins after your first interaction with the page. Your mix is saved on this device.</p>
+      </section>
+
+      <section class="drawer-panel" data-drawer-panel="data">
+        <div class="data-stats" id="dataStats"></div>
+        <div class="data-actions">
+          <button class="drawer-action" id="exportBtn"><svg><use href="#i-download"></use></svg><span>Export data</span></button>
+          <button class="drawer-action" id="importBtn"><svg><use href="#i-upload"></use></svg><span>Import data</span></button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+          <button class="drawer-action danger" id="resetBtnData"><svg><use href="#i-trash"></use></svg><span>Reset everything</span></button>
+        </div>
+        <p class="micro">Focus Room stores everything in localStorage: intentions, sessions, settings and your sound mix. Export a JSON file to carry your room to another browser.</p>
+        <div class="privacy-note">
+          <svg><use href="#i-moon"></use></svg>
+          <div><strong>Private by design.</strong><p>No accounts. No analytics. No network requests except the typeface.</p></div>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ═══ Overlays ═══ -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <p class="eyebrow">Point of no return</p>
+      <h3 id="confirmTitle">Erase this room?</h3>
+      <p>Your intentions, sessions, heatmap and settings will be permanently deleted from this browser.</p>
+      <div class="confirm-actions">
+        <button class="confirm-btn" id="cancelReset">Keep my data</button>
+        <button class="confirm-btn danger" id="confirmReset">Erase everything</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="heatTooltip" role="tooltip"></div>
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+  <div class="immersive-hint" id="immersiveHint"><span>Immersed</span><kbd>Esc</kbd> to leave</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

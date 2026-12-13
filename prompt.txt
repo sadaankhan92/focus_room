@@ -1,0 +1,5 @@
+Build a visually stunning, interactive web application called Focus Room that helps students and working professionals stay focused and productive.
+
+Include a customizable Pomodoro timer, immersive focus environments, ambient sounds, a daily task manager, focus session history, and a productivity heatmap. Allow users to switch between cozy, rainy, forest, and minimalist room themes.
+
+Use a premium, minimal interface with smooth animations, beautiful typography, and an immersive distraction-free experience. Make it fully responsive, ensure all features are functional, and save user data locally without requiring paid APIs or external services.
